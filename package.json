@@ -1,0 +1,14 @@
+{
+  "name": "framescale-photo-web-root",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "postinstall": "node scripts/copy-wasm.mjs",
+    "prepare-wasm": "node scripts/copy-wasm.mjs",
+    "dev": "node scripts/copy-wasm.mjs && pnpm --filter @framescale/photo-frontend dev",
+    "build": "node scripts/copy-wasm.mjs && pnpm --filter @framescale/photo-frontend build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:backend": "pnpm --filter @framescale/photo-backend test"
+  }
+}

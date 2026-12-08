@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   ArtCraft Architectural HUD Design System (Dual Dark / Light Theme)
+   0px sharp corners · 1px hairline grids · High-contrast inversion
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --bg: #0d0d10;
+  --bg-raised: #141418;
+  --bg-sunken: #070709;
+  --ink: #f2f1ee;
+  --ink-strong: #ffffff;
+  --muted: rgba(242, 241, 238, 0.62);
+  --faint: rgba(242, 241, 238, 0.38);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.34);
+  --accent: #2d81ff;
+  --accent-bright: #60a5fa;
+  --accent-ink: #60a5fa;
+  --invert-bg: #ffffff;
+  --invert-fg: #101014;
+  --canvas-well: #050507;
+}
+
+[data-theme="light"] {
+  --bg: #f2f1ee;
+  --bg-raised: #faf9f7;
+  --bg-sunken: #e9e8e4;
+  --ink: #101014;
+  --ink-strong: #000000;
+  --muted: rgba(16, 16, 20, 0.62);
+  --faint: rgba(16, 16, 20, 0.42);
+  --line: rgba(16, 16, 20, 0.16);
+  --line-strong: rgba(16, 16, 20, 0.42);
+  --accent: #2d81ff;
+  --accent-bright: #2d81ff;
+  --accent-ink: #1659c4;
+  --invert-bg: #101014;
+  --invert-fg: #f2f1ee;
+  --canvas-well: #e5e4df;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-color: var(--line);
+  }
+
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+}
+
+/* Typography Triad + HUD Mono */
+.font-display {
+  font-family: 'Archivo', sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.font-mono-hud {
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.hud-label {
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* ArtCraft High-Contrast Instant Inversion Buttons (0px radius, 150ms snap) */
+.btn-primary-hud {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: 0;
+  background-color: var(--invert-bg);
+  color: var(--invert-fg);
+  border: 1px solid var(--invert-bg);
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.btn-primary-hud:hover:not(:disabled) {
+  opacity: 0.84;
+}
+
+.btn-primary-hud:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn-secondary-hud {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.btn-secondary-hud:hover:not(:disabled) {
+  background-color: var(--invert-bg);
+  color: var(--invert-fg);
+  border-color: var(--invert-bg);
+}
+
+.btn-secondary-hud:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn-accent-hud {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: 0;
+  background-color: var(--accent);
+  color: #ffffff;
+  border: 1px solid var(--accent);
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+.btn-accent-hud:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+/* Radial Masked Backdrop Blur Scrim behind Hero Wordmark */
+.hero-wordmark-scrim {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  mask-image: radial-gradient(closest-side, black 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(closest-side, black 45%, transparent 100%);
+}
+
+/* Precision Architectural Range Slider */
+.hud-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: var(--line-strong);
+  outline: none;
+  cursor: pointer;
+}
+
+.hud-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 16px;
+  background: var(--invert-bg);
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  cursor: ew-resize;
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+
+.hud-slider::-webkit-slider-thumb:hover {
+  background: var(--accent);
+  transform: scaleY(1.15);
+}
+
+.hud-slider::-moz-range-thumb {
+  width: 10px;
+  height: 16px;
+  background: var(--invert-bg);
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  cursor: ew-resize;
+}
+
+/* Architectural Corner Ticks */
+.corner-tick {
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+}
+
+/* Subtle checkerboard for transparent PNGs */
+.canvas-grid-bg {
+  background-color: var(--canvas-well);
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
