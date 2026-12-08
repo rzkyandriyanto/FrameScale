@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "vite",
-  "installCommand": "pnpm install",
-  "buildCommand": "pnpm build",
+  "framework": null,
+  "installCommand": "pnpm install --no-frozen-lockfile",
+  "buildCommand": "pnpm run build",
   "outputDirectory": "frontend/dist",
   "headers": [
     {
@@ -30,7 +30,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|models/|.*\\..*).*)",
+      "source": "/((?!assets/|models/|ort/|mediapipe/|.*\\..*).*)",
       "destination": "/index.html"
     }
   ]
