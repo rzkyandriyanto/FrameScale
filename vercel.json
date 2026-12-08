@@ -3,7 +3,7 @@
   "framework": null,
   "installCommand": "pnpm install --no-frozen-lockfile",
   "buildCommand": "pnpm run build",
-  "outputDirectory": "frontend/dist",
+  "outputDirectory": "dist",
   "headers": [
     {
       "source": "/(.*)",
